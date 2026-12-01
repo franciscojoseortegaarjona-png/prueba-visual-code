@@ -139,6 +139,7 @@ button { font: inherit; color: inherit; }
 @media (min-width: 768px) { .wrap { padding-left: max(var(--gutter-l), 2rem); padding-right: max(var(--gutter-r), 2rem); } }
 @media (min-width: 1200px) { .wrap { padding-left: 4rem; padding-right: 4rem; } }
 section[id] { scroll-margin-top: 6rem; }
+footer[id] { scroll-margin-top: 6rem; }
 .section { padding-block: clamp(3rem, 8vw, 6.5rem); }
 .section + .section { padding-top: 0; }
 
@@ -458,7 +459,7 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
 @media (max-width: 1020px) {
   .menu-btn { display: inline-flex; }
   .nav-links {
-    position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding: 6rem var(--gutter-r) 2.5rem var(--gutter-l);
+    position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding: 6rem var(--gutter-r) 2.5rem var(--gutter-l); overflow-y: auto; overscroll-behavior-y: contain;
     background: var(--navy-deep); opacity: 0; visibility: hidden; transform: translateY(-8px);
     transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), visibility 0s linear 220ms;
   }
@@ -470,7 +471,7 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
   .nav-links.open li { opacity: 1; transform: none; }
   .nav-links.open li:nth-child(2) { transition-delay: 40ms; } .nav-links.open li:nth-child(3) { transition-delay: 80ms; }
   .nav-links.open li:nth-child(4) { transition-delay: 120ms; } .nav-links.open li:nth-child(5) { transition-delay: 160ms; }
-  .nav-links.open li:nth-child(6) { transition-delay: 200ms; } .nav-links.open li:nth-child(7) { transition-delay: 240ms; }
+  .nav-links.open li:nth-child(6) { transition-delay: 200ms; } .nav-links.open li:nth-child(7) { transition-delay: 240ms; } .nav-links.open li:nth-child(8) { transition-delay: 280ms; }
   }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 7rem; }
@@ -534,6 +535,7 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
       <li><a href="#noticias">Novedades</a></li>
       <li><a href="#actualidad-energia">Actualidad de la Energía</a></li>
       <li><a href="#calendario">Calendario</a></li>
+      <li><a href="#contacto">Contacto</a></li>
       <li><a href="#inscripcion" class="btn-nav">Únete</a></li>
     </ul>
   </div>
@@ -1137,7 +1139,7 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
 </main>
 
 <!-- PIE -->
-<footer>
+<footer id="contacto">
   <div class="wrap foot">
     <div>
       <img src="images/logos/logo-geenius-claro.webp" alt="GEENIUS" width="413" height="223" loading="lazy">
