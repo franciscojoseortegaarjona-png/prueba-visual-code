@@ -1,0 +1,43 @@
+name: GEENIUS - Actualizar sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "404.html"
+      - "admin/config.yml"
+      - "data/**"
+      - "images/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sitemap
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Actualizar la fecha del sitemap
+        run: python scripts/update_sitemap_lastmod.py
+      - name: Guardar el sitemap actualizado
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "El sitemap ya está actualizado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "Actualiza fecha del sitemap" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+          git pull --rebase origin main
+          git push

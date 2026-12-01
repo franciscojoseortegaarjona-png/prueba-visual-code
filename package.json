@@ -1,0 +1,10 @@
+{
+  "name": "geenius-site-checks",
+  "private": true,
+  "scripts": {
+    "test:smoke": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

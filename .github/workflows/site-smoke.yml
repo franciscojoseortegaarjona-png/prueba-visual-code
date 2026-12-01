@@ -1,0 +1,54 @@
+name: GEENIUS - Pruebas de navegacion
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "404.html"
+      - "admin/config.yml"
+      - "data/**"
+      - "package.json"
+      - "package-lock.json"
+      - "playwright.config.js"
+      - "scripts/update_sitemap_lastmod.py"
+      - "tests/**"
+      - ".github/workflows/site-smoke.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "404.html"
+      - "admin/config.yml"
+      - "data/**"
+      - "package.json"
+      - "package-lock.json"
+      - "playwright.config.js"
+      - "scripts/update_sitemap_lastmod.py"
+      - "tests/**"
+      - ".github/workflows/site-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Ejecutar pruebas de humo
+        run: npm run test:smoke

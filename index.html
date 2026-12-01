@@ -156,6 +156,7 @@ header.site::before {
 .brand img { height: 2.7rem; width: auto; transition: transform 200ms var(--ease-out); }
 .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
 .nav-links a { color: var(--on-navy); text-decoration: none; font-weight: 500; font-size: .92rem; position: relative; padding-block: .5rem; transition: color 160ms ease; }
+@media (min-width: 1081px) { .nav-links a:not(.btn-nav) { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; } }
 .nav-links a:not(.btn-nav)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: .1rem; height: 2px; background: var(--gold);
   transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-out);
@@ -440,7 +441,7 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
 }
 
 /* Adaptación */
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   .menu-btn { display: inline-flex; }
   .nav-links {
     position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding: 6rem var(--gutter-r) 2.5rem var(--gutter-l); overflow-y: auto; overscroll-behavior-y: contain;
@@ -782,6 +783,43 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
       detalle.append(encabezado, descripcion);
       cuerpo.append(detalle);
     }
+    function crearEnlaceCalendario(actividad) {
+      if (!actividad.horaInicio && !actividad.horaFin) return null;
+      const formatoFecha = /^\d{4}-\d{2}-\d{2}$/;
+      const formatoHora = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+      const fecha = typeof actividad.fecha === 'string' ? actividad.fecha : '';
+      const inicio = typeof actividad.horaInicio === 'string' ? actividad.horaInicio : '';
+      const fin = typeof actividad.horaFin === 'string' ? actividad.horaFin : '';
+      if (!formatoFecha.test(fecha) || !formatoHora.test(inicio) || !formatoHora.test(fin)) {
+        console.error(`No se puede crear el enlace de calendario para "${actividad.titulo || 'actividad'}": revisa fecha y horas.`);
+        return null;
+      }
+      const [anio, mes, dia] = fecha.split('-').map(Number);
+      if (new Date(Date.UTC(anio, mes - 1, dia)).toISOString().slice(0, 10) !== fecha) {
+        console.error(`No se puede crear el enlace de calendario para "${actividad.titulo || 'actividad'}": la fecha no es válida.`);
+        return null;
+      }
+      const minutos = hora => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3));
+      if (minutos(fin) <= minutos(inicio)) {
+        console.error(`No se puede crear el enlace de calendario para "${actividad.titulo || 'actividad'}": la hora de fin debe ser posterior a la de inicio.`);
+        return null;
+      }
+      const compactar = hora => `${fecha.replace(/-/g, '')}T${hora.replace(':', '')}00`;
+      const url = new URL('https://calendar.google.com/calendar/render');
+      url.searchParams.set('action', 'TEMPLATE');
+      url.searchParams.set('text', actividad.titulo || 'Actividad GEENIUS');
+      url.searchParams.set('dates', `${compactar(inicio)}/${compactar(fin)}`);
+      url.searchParams.set('ctz', 'Europe/Madrid');
+      if (actividad.descripcion) url.searchParams.set('details', actividad.descripcion);
+      if (actividad.lugar) url.searchParams.set('location', actividad.lugar);
+      const enlace = document.createElement('a');
+      enlace.className = 'btn btn-primary';
+      enlace.href = url.href;
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      enlace.textContent = 'Añadir a Google Calendar';
+      return enlace;
+    }
     function crearTarjeta(a, i) {
       const tarjeta = document.createElement('article');
       tarjeta.className = 'activity-card';
@@ -821,6 +859,10 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
       crearDetalle(cuerpo, 'Aprendizajes', a.aprendizajes);
       crearDetalle(cuerpo, 'Experiencia de los participantes', a.experiencia);
       if (a.inscripcion) { try { const enlace = new URL(a.inscripcion); if (enlace.protocol === 'https:') { const boton = document.createElement('a'); boton.className = 'btn btn-primary'; boton.href = enlace.href; boton.target = '_blank'; boton.rel = 'noopener noreferrer'; boton.textContent = 'Inscribirse'; cuerpo.append(boton); } } catch (e) { /* URL inválida: sin botón */ } }
+      if (a.tipo === 'proxima') {
+        const enlaceCalendario = crearEnlaceCalendario(a);
+        if (enlaceCalendario) cuerpo.append(enlaceCalendario);
+      }
       tarjeta.append(cuerpo);
       return tarjeta;
     }
@@ -1163,7 +1205,7 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
   menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
   navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenu(false); });
-  window.matchMedia('(min-width: 1021px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   // Aparición escalonada, una sola vez por elemento
   const revealEls = document.querySelectorAll('.reveal');

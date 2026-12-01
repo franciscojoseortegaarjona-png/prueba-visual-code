@@ -28,6 +28,8 @@ collections:
             fields:
               - { label: Título, name: titulo, widget: string }
               - { label: Fecha, name: fecha, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { label: Hora de inicio (opcional), name: horaInicio, widget: string, required: false, hint: "Formato HH:mm, hora peninsular de España. Necesaria para añadir la actividad a Google Calendar." }
+              - { label: Hora de fin (opcional), name: horaFin, widget: string, required: false, hint: "Formato HH:mm y posterior a la hora de inicio. Necesaria para añadir la actividad a Google Calendar." }
               - label: Tipo
                 name: tipo
                 widget: select
