@@ -1,14 +1,11 @@
 {
   "actividades": [
     {
-      "tipo": "realizada",
-      "slug": "visita-cubiertas-etsi-2026",
-      "titulo": "Visita a las Cubiertas de la ETSI",
-      "fecha": "2026-10-28",
-      "lugar": "Cubiertas de la ETSI",
-      "descripcion": "",
       "foto": "/images/novedades/whatsapp-image-2026-10-28-at-15.59.09.jpeg",
       "inscripcion": "",
+      "slug": "visita-cubiertas-etsi-2026",
+      "descripcion": "",
+      "lugar": "Cubiertas de la ETSI",
       "fotos": [
         {
           "imagen": "/images/novedades/whatsapp-image-2026-10-28-at-10.59.35.jpeg"
@@ -16,17 +13,17 @@
         {
           "imagen": "/images/novedades/whatsapp-image-2026-10-28-at-10.35.30.jpeg"
         }
-      ]
+      ],
+      "tipo": "realizada",
+      "titulo": "Visita a las Cubiertas de la ETSI",
+      "fecha": "2026-10-28"
     },
     {
-      "tipo": "realizada",
-      "slug": "excursion-inta-mazagon-2026",
-      "titulo": "Excursión al INTA, en Mazagón",
-      "fecha": "2026-11-06",
-      "lugar": "Instituto Nacional de Técnica Aeroespacial de «el Arenosillo», en Mazagón",
-      "descripcion": "¡Visita al INTA! El viernes 6 de noviembre GEENIUS visitó el Instituto Nacional de Técnica Aeroespacial de \"el Arenosillo\", en Mazagón, donde conocimos sus SMART GRIDS basadas en Hidrógeno ⚛️⚡, pilas de combustible y sus instalaciones. \n",
       "foto": "/images/novedades/whatsapp-image-2026-11-08-at-11.44.25.jpeg",
       "inscripcion": "",
+      "slug": "excursion-inta-mazagon-2026",
+      "descripcion": "¡Visita al INTA! El viernes 6 de noviembre GEENIUS visitó el Instituto Nacional de Técnica Aeroespacial de \"el Arenosillo\", en Mazagón, donde conocimos sus SMART GRIDS basadas en Hidrógeno ⚛️⚡, pilas de combustible y sus instalaciones. \n",
+      "lugar": "Instituto Nacional de Técnica Aeroespacial de «el Arenosillo», en Mazagón",
       "fotos": [
         {
           "imagen": "/images/novedades/whatsapp-image-2026-11-08-at-11.43.05.jpeg"
@@ -34,7 +31,10 @@
         {
           "imagen": "/images/novedades/whatsapp-image-2026-11-08-at-11.43.04.jpeg"
         }
-      ]
+      ],
+      "tipo": "realizada",
+      "titulo": "Excursión al INTA, en Mazagón",
+      "fecha": "2026-11-06"
     },
     {
       "tipo": "realizada",
@@ -42,7 +42,8 @@
       "titulo": "Reunión General de socios",
       "fecha": "2026-10-15",
       "foto": "/images/novedades/dscf1898.jpg",
-      "descripcion": "En nuestro perfil de Instagram podréis ver más fotos del evento :)"
+      "descripcion": "En nuestro perfil de Instagram podréis ver más fotos del evento :)",
+      "fotoAlt": "Personas sentadas en un aula mientras tres personas presentan frente a una pizarra."
     },
     {
       "tipo": "realizada",
@@ -54,11 +55,12 @@
       "foto": "/images/novedades/whatsapp-image-2026-11-09-at-14.22.32.jpeg"
     },
     {
-      "tipo": "realizada",
-      "slug": "jornada-hidrogeno-retos-futuro-2026",
-      "titulo": "Jornada del Hidrógeno: Retos y Futuro",
       "foto": "/images/novedades/whatsapp-image-2026-11-18-at-19.45.11.jpeg",
       "fotoAlt": "Cartel de la Jornada del Hidrógeno: Retos y Futuro, con los seis ponentes y los datos del encuentro.",
+      "inscripcion": "",
+      "slug": "jornada-hidrogeno-retos-futuro-2026",
+      "descripcion": "El 26 de noviembre celebramos la Jornada del Hidrógeno: Retos y Futuro en la ETSI. Seis profesionales de la Asociación Española del Hidrógeno (AeH2), H2B2, Moeve, INTA / SAILH2, INERCO y Grupo COX compartieron proyectos reales y su visión de los retos del sector. Javier Brey explicó la curva de Gartner y el momento de consolidación industrial que atraviesa el hidrógeno. La jornada concluyó con un espacio de networking en la cafetería del ático, donde estudiantes, profesores y ponentes pudieron conversar de manera cercana.",
+      "lugar": "Salón de actos de la ETSI",
       "fotos": [
         {
           "imagen": "/images/novedades/jornada-hidrogeno-2026-01.jpg",
@@ -109,10 +111,9 @@
           "alt": "Dos ponentes conversan sentados a la mesa de la jornada."
         }
       ],
-      "inscripcion": "",
-      "fecha": "2026-11-26",
-      "lugar": "Salón de actos de la ETSI",
-      "descripcion": "El 26 de noviembre celebramos la Jornada del Hidrógeno: Retos y Futuro en la ETSI. Seis profesionales de la Asociación Española del Hidrógeno (AeH2), H2B2, Moeve, INTA / SAILH2, INERCO y Grupo COX compartieron proyectos reales y su visión de los retos del sector. Javier Brey explicó la curva de Gartner y el momento de consolidación industrial que atraviesa el hidrógeno. La jornada concluyó con un espacio de networking en la cafetería del ático, donde estudiantes, profesores y ponentes pudieron conversar de manera cercana."
+      "tipo": "realizada",
+      "titulo": "Jornada del Hidrógeno: Retos y Futuro",
+      "fecha": "2026-11-26"
     }
   ]
 }
