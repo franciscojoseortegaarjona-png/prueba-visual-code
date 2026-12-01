@@ -863,6 +863,13 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
         const enlaceCalendario = crearEnlaceCalendario(a);
         if (enlaceCalendario) cuerpo.append(enlaceCalendario);
       }
+      if (typeof a.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.slug)) {
+        const enlaceActividad = document.createElement('a');
+        enlaceActividad.className = 'btn btn-primary';
+        enlaceActividad.href = `/actividades/${a.slug}.html`;
+        enlaceActividad.textContent = 'Ver actividad';
+        cuerpo.append(enlaceActividad);
+      }
       tarjeta.append(cuerpo);
       return tarjeta;
     }

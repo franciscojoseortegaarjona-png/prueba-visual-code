@@ -7,7 +7,10 @@ on:
       - "index.html"
       - "404.html"
       - "admin/config.yml"
+      - "admin/index.html"
       - "data/**"
+      - "actividades/**"
+      - "sitemap.xml"
       - "package.json"
       - "package-lock.json"
       - "playwright.config.js"
@@ -20,7 +23,10 @@ on:
       - "index.html"
       - "404.html"
       - "admin/config.yml"
+      - "admin/index.html"
       - "data/**"
+      - "actividades/**"
+      - "sitemap.xml"
       - "package.json"
       - "package-lock.json"
       - "playwright.config.js"
@@ -50,5 +56,9 @@ jobs:
         run: npm ci
       - name: Instalar Chromium
         run: npx playwright install --with-deps chromium
+      - name: Comprobar la generación de páginas
+        run: |
+          python -m unittest discover -s tests -p "test_*.py"
+          python scripts/update_sitemap_lastmod.py
       - name: Ejecutar pruebas de humo
         run: npm run test:smoke

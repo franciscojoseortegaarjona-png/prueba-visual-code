@@ -62,6 +62,52 @@ test('el enlace de inscripción oficial conserva su destino sin enviar el formul
   await expect(enlace).toHaveAttribute('target', '_blank');
 });
 
+test('las fichas de actividades son accesibles desde Novedades y conservan sus datos', async ({ page }) => {
+  await page.goto('/');
+  const tarjeta = page.locator('.activity-card').filter({ hasText: 'Jornada del Hidrógeno: Retos y Futuro' });
+  const enlace = tarjeta.getByRole('link', { name: 'Ver actividad' });
+  await expect(enlace).toHaveAttribute('href', '/actividades/jornada-hidrogeno-retos-futuro-2026.html');
+  await enlace.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jornada del Hidrógeno: Retos y Futuro');
+  await expect(page.locator('time')).toHaveAttribute('datetime', '2026-11-26');
+  await expect(page.locator('.content')).toContainText('Seis profesionales');
+  await expect(page.locator('.gallery img')).toHaveCount(13);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://asociaciongeenius.es/actividades/jornada-hidrogeno-retos-futuro-2026.html');
+  await expect(page.locator('.gallery a').first()).toHaveAttribute('href', '/images/novedades/whatsapp-image-2026-11-18-at-19.45.11.jpeg');
+  await expect(page.getByRole('link', { name: 'Todas las actividades' })).toHaveAttribute('href', '/#noticias');
+});
+
+test('las fichas se adaptan al móvil y conservan las fotos únicas', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/actividades/reunion-general-socios-2026.html');
+  await expect(page.locator('.gallery img')).toHaveCount(1);
+  await expect(page.locator('.content')).toContainText('Instagram');
+  const sizes = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    image: document.querySelector('.gallery img').naturalWidth
+  }));
+  expect(sizes.document).toBeLessThanOrEqual(sizes.viewport);
+  expect(sizes.image).toBeGreaterThan(0);
+});
+
+test('el sitemap enumera fichas que responden con contenido y URL canónica propios', async ({ page, request }) => {
+  const datos = await (await request.get('/data/novedades.json')).json();
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const urls = await page.evaluate(xml => [...new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('url loc')].map(node => node.textContent), sitemap);
+  expect(urls).toHaveLength(datos.actividades.length + 1);
+  for (const actividad of datos.actividades) {
+    const path = `/actividades/${actividad.slug}.html`;
+    const canonical = `https://asociaciongeenius.es${path}`;
+    expect(urls).toContain(canonical);
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    const html = await response.text();
+    expect(html).toContain(`<link rel="canonical" href="${canonical}">`);
+    expect(html).toContain('<h1>');
+  }
+});
+
 test('Google Calendar solo aparece cuando la actividad próxima tiene fecha y horas válidas', async ({ page }) => {
   await page.route('**/data/novedades.json', route => route.fulfill({
     contentType: 'application/json',

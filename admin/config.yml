@@ -27,6 +27,7 @@ collections:
             summary: "{{fields.tipo}} · {{fields.titulo}}"
             fields:
               - { label: Título, name: titulo, widget: string }
+              - { label: Dirección de la actividad, name: slug, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Usa letras minúsculas sin tildes, números y guiones.'], hint: "Identificador único, por ejemplo visita-inta-2026. No lo cambies después de publicar para conservar los enlaces." }
               - { label: Fecha, name: fecha, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
               - { label: Hora de inicio (opcional), name: horaInicio, widget: string, required: false, hint: "Formato HH:mm, hora peninsular de España. Necesaria para añadir la actividad a Google Calendar." }
               - { label: Hora de fin (opcional), name: horaFin, widget: string, required: false, hint: "Formato HH:mm y posterior a la hora de inicio. Necesaria para añadir la actividad a Google Calendar." }

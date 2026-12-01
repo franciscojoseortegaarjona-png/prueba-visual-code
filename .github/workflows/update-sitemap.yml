@@ -1,4 +1,4 @@
-name: GEENIUS - Actualizar sitemap
+name: GEENIUS - Generar paginas y sitemap
 
 on:
   push:
@@ -9,9 +9,13 @@ on:
       - "admin/config.yml"
       - "data/**"
       - "images/**"
+      - "scripts/update_sitemap_lastmod.py"
+      - "actividades/estilos.css"
+      - ".github/workflows/update-sitemap.yml"
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: update-sitemap
@@ -23,21 +27,27 @@ jobs:
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Preparar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Actualizar la fecha del sitemap
+      - name: Generar las páginas de actividades y el sitemap
         run: python scripts/update_sitemap_lastmod.py
-      - name: Guardar el sitemap actualizado
+      - name: Guardar las páginas y el sitemap
         run: |
-          if git diff --quiet -- sitemap.xml; then
-            echo "El sitemap ya está actualizado."
-            exit 0
+          git add -A -- sitemap.xml actividades
+          if git diff --cached --quiet; then
+            echo "Las páginas y el sitemap ya están actualizados."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualiza páginas de actividades y sitemap"
+            git pull --rebase origin main
+            git push
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          git commit -m "Actualiza fecha del sitemap" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
-          git pull --rebase origin main
-          git push
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

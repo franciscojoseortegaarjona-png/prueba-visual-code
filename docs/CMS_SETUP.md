@@ -22,6 +22,12 @@ En el panel, abre **Actividades → Novedades**. Añade el título, fecha, tipo 
 
 Las áreas se actualizan en `data/areas.json`: edita su texto o añade rutas a imágenes reales dentro de `imagenes`, con un `alt` para cada una. La formación práctica conserva la foto disponible; las otras áreas muestran su icono hasta que se agreguen fotografías.
 
+## Páginas de actividades
+
+Cada actividad necesita una **Dirección de la actividad** única, con letras minúsculas sin tildes, números y guiones; por ejemplo, `visita-inta-2026`. No la cambies una vez publicada, ya que forma parte del enlace que otras personas comparten. El workflow de GitHub genera la ficha y actualiza el sitemap a partir de los datos del CMS; comprueba en Actions que haya terminado correctamente. La ficha y el sitemap pueden tardar unos minutos más que el contenido de la portada. Las páginas HTML generadas no deben editarse a mano.
+
+Para comprobar la indexación o enviar el sitemap se necesita acceso a Google Search Console: añade o verifica la propiedad `https://asociaciongeenius.es/` y envía `https://asociaciongeenius.es/sitemap.xml`. Estar en el sitemap no garantiza aparecer en Google.
+
 ## Enlace a Google Calendar
 
 En una actividad próxima, completa **Hora de inicio** y **Hora de fin** en formato `HH:mm` (hora peninsular de España). La web mostrará **Añadir a Google Calendar** solo cuando la fecha y ambas horas sean válidas y la hora final sea posterior. Si todavía no se conoce la hora, deja ambos campos vacíos; no se generará una invitación incompleta.
