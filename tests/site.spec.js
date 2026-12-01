@@ -77,6 +77,43 @@ test('las fichas de actividades son accesibles desde Novedades y conservan sus d
   await expect(page.getByRole('link', { name: 'Todas las actividades' })).toHaveAttribute('href', '/#noticias');
 });
 
+for (const { width, link } of [
+  { width: 1280, link: 'Todas las actividades' },
+  { width: 390, link: '← Volver a Novedades' }
+]) {
+  test(`volver a Novedades con ${link} a ${width}px espera la carga de las áreas`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.route('**/data/areas.json', async route => {
+      await new Promise(resolve => setTimeout(resolve, 1200));
+      await route.continue();
+    });
+    await page.goto('/actividades/jornada-hidrogeno-retos-futuro-2026.html');
+    await page.getByRole('link', { name: link }).click();
+    await expect(page.locator('.area-card')).toHaveCount(3);
+    await expect.poll(async () => page.locator('#noticias').evaluate(section => Math.round(section.getBoundingClientRect().top)))
+      .toBeGreaterThanOrEqual(60);
+    const top = await page.locator('#noticias').evaluate(section => Math.round(section.getBoundingClientRect().top));
+    expect(top).toBeLessThanOrEqual(130);
+  });
+}
+
+test('no cambia la posición si la persona navega antes de que carguen las áreas', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  let release;
+  const delayed = new Promise(resolve => { release = resolve; });
+  await page.route('**/data/areas.json', async route => {
+    await delayed;
+    await route.continue();
+  });
+  await page.goto('/#noticias', { waitUntil: 'domcontentloaded' });
+  await page.keyboard.press('Home');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  release();
+  await expect(page.locator('.area-card')).toHaveCount(3);
+  const top = await page.locator('#noticias').evaluate(section => section.getBoundingClientRect().top);
+  expect(top).toBeGreaterThan(900);
+});
+
 test('las fichas se adaptan al móvil y conservan las fotos únicas', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/actividades/reunion-general-socios-2026.html');

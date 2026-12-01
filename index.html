@@ -606,6 +606,11 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
     <div class="areas-list" id="areas-list" aria-live="polite"></div>
   </div>
   <script>
+    const ajustarAnclaNoticias = location.hash === '#noticias';
+    let usuarioInteractuo = false;
+    const cancelarAjusteAncla = () => { usuarioInteractuo = true; };
+    const eventosInteraccion = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    if (ajustarAnclaNoticias) eventosInteraccion.forEach(evento => window.addEventListener(evento, cancelarAjusteAncla, { passive: true }));
     async function cargarAreas() {
       const contenedor = document.getElementById('areas-list');
       try {
@@ -614,8 +619,13 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
         const data = await respuesta.json();
         if (!Array.isArray(data.areas)) throw new Error('El archivo areas.json no contiene una lista de áreas válida');
         contenedor.replaceChildren(...data.areas.map((area, i) => crearArea(area, i)));
+        if (ajustarAnclaNoticias && !usuarioInteractuo && location.hash === '#noticias') {
+          document.getElementById('noticias').scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
       } catch (error) {
         console.error('Error al cargar las áreas:', error);
+      } finally {
+        if (ajustarAnclaNoticias) eventosInteraccion.forEach(evento => window.removeEventListener(evento, cancelarAjusteAncla));
       }
     }
     function crearArea(area, i) {
