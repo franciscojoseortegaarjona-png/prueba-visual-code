@@ -878,6 +878,11 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
         enlaceActividad.className = 'btn btn-primary';
         enlaceActividad.href = `/actividades/${a.slug}.html`;
         enlaceActividad.textContent = 'Ver actividad';
+        enlaceActividad.addEventListener('click', evento => {
+          if (!evento.defaultPrevented && evento.button === 0 && !evento.metaKey && !evento.ctrlKey && !evento.shiftKey && !evento.altKey) {
+            history.replaceState(history.state, '', '#noticias');
+          }
+        });
         cuerpo.append(enlaceActividad);
       }
       tarjeta.append(cuerpo);

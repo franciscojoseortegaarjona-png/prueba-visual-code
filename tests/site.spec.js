@@ -79,6 +79,7 @@ test('las fichas de actividades son accesibles desde Novedades y conservan sus d
 
 for (const { width, link } of [
   { width: 1280, link: 'Todas las actividades' },
+  { width: 390, link: 'Todas las actividades' },
   { width: 390, link: '← Volver a Novedades' }
 ]) {
   test(`volver a Novedades con ${link} a ${width}px espera la carga de las áreas`, async ({ page }) => {
@@ -96,6 +97,37 @@ for (const { width, link } of [
     expect(top).toBeLessThanOrEqual(130);
   });
 }
+
+test('volver atrás en el navegador móvil regresa a Novedades', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true
+  });
+  const page = await context.newPage();
+  let cargasAreas = 0;
+  await page.route('**/data/areas.json', async route => {
+    cargasAreas += 1;
+    if (cargasAreas > 1) await new Promise(resolve => setTimeout(resolve, 1200));
+    await route.continue();
+  });
+  await page.goto('/');
+  const tarjeta = page.locator('.activity-card').filter({ hasText: 'Jornada del Hidrógeno: Retos y Futuro' });
+  await tarjeta.getByRole('link', { name: 'Ver actividad' }).tap();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jornada del Hidrógeno: Retos y Futuro');
+  await page.goBack();
+  await expect(page).toHaveURL(/#noticias$/);
+  await expect(page.locator('.area-card')).toHaveCount(3);
+  await expect(page.locator('#noticias')).toBeInViewport();
+  await tarjeta.getByRole('link', { name: 'Ver actividad' }).tap();
+  await page.getByRole('link', { name: 'Todas las actividades' }).tap();
+  await expect(page).toHaveURL(/#noticias$/);
+  await expect(page.locator('.area-card')).toHaveCount(3);
+  await expect.poll(() => page.locator('#noticias').evaluate(section => Math.round(section.getBoundingClientRect().top)))
+    .toBeGreaterThanOrEqual(60);
+  expect(await page.locator('#noticias').evaluate(section => Math.round(section.getBoundingClientRect().top))).toBeLessThanOrEqual(130);
+  await context.close();
+});
 
 test('no cambia la posición si la persona navega antes de que carguen las áreas', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
