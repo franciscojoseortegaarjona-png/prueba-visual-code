@@ -25,6 +25,22 @@ test('la franja de entidades utiliza los logos disponibles y conserva el fallbac
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
+test('los logos conservan su color y opacidad y solo aumentan al pasar el cursor', async ({ page }) => {
+  await page.goto('/');
+  const logos = page.locator('.partners-list img');
+  for (const logo of await logos.all()) {
+    await expect(logo).toHaveCSS('filter', 'none');
+    await expect(logo).toHaveCSS('opacity', '1');
+    await expect(logo).toHaveCSS('transform', 'none');
+    await logo.hover();
+    await expect(logo).toHaveCSS('transform', 'matrix(1.05, 0, 0, 1.05, 0, 0)');
+    await expect(logo).toHaveCSS('filter', 'none');
+    await expect(logo).toHaveCSS('opacity', '1');
+    await page.mouse.move(0, 0);
+    await expect(logo).toHaveCSS('transform', 'none');
+  }
+});
+
 test('el diseño no desborda en móvil, tablet y escritorio', async ({ page }) => {
   for (const width of [360, 390, 768, 1024, 1080, 1100, 1440]) {
     await page.setViewportSize({ width, height: 900 });
