@@ -1,5 +1,30 @@
 const { test, expect } = require('@playwright/test');
 
+test('la franja de entidades utiliza los logos disponibles y conserva el fallback', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  const franja = page.locator('.partners');
+  await franja.scrollIntoViewIfNeeded();
+  await expect(franja.locator('img')).toHaveCount(7);
+  const logo = franja.getByRole('img', { name: 'Logo de AeH2' });
+  await expect(logo).toBeVisible();
+  await expect.poll(() => logo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  expect(await logo.evaluate(img => img.getBoundingClientRect().height)).toBeLessThanOrEqual(44);
+  await expect(franja.locator('img[alt="Logo de H2B2"]')).toBeVisible();
+  expect(await franja.locator('img').evaluateAll(images => images.map(img => img.getAttribute('src')))).toEqual([
+    'images/logos/logo-etsi.png',
+    'images/logos/logo-aeh2.png',
+    'images/logos/logo-h2b2.jpg',
+    'images/logos/logo-moeve.png',
+    'images/logos/logo-inta-sailh2.png',
+    'images/logos/logo-inerco.png',
+    'images/logos/logo-grupo-cox.png'
+  ]);
+  expect(await franja.evaluate(el => el.previousElementSibling.id)).toBe('inicio');
+  expect(await franja.evaluate(el => el.nextElementSibling.id)).toBe('sobre-nosotros');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
 test('el diseño no desborda en móvil, tablet y escritorio', async ({ page }) => {
   for (const width of [360, 390, 768, 1024, 1080, 1100, 1440]) {
     await page.setViewportSize({ width, height: 900 });
