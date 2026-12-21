@@ -5,18 +5,20 @@ test('la franja de entidades utiliza los logos disponibles y conserva el fallbac
   await page.goto('/');
   const franja = page.locator('.partners');
   await franja.scrollIntoViewIfNeeded();
-  await expect(franja.locator('img')).toHaveCount(7);
+  await expect(franja.locator('img')).toHaveCount(9);
   const logo = franja.getByRole('img', { name: 'Logo de AeH2' });
   await expect(logo).toBeVisible();
   await expect.poll(() => logo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-  expect(await logo.evaluate(img => img.getBoundingClientRect().height)).toBeLessThanOrEqual(44);
+  expect(await logo.evaluate(img => img.getBoundingClientRect().height)).toBeLessThanOrEqual(62);
   await expect(franja.locator('img[alt="Logo de H2B2"]')).toBeVisible();
   expect(await franja.locator('img').evaluateAll(images => images.map(img => img.getAttribute('src')))).toEqual([
     'images/logos/logo-etsi.png',
     'images/logos/logo-aeh2.png',
-    'images/logos/logo-h2b2.jpg',
+    'images/logos/logo-h2b2.png',
     'images/logos/logo-moeve.png',
     'images/logos/logo-inta-sailh2.png',
+    'images/logos/logo-inta.png',
+    'images/logos/logo-sevilla-tech-park.png',
     'images/logos/logo-inerco.png',
     'images/logos/logo-grupo-cox.png'
   ]);
@@ -27,6 +29,7 @@ test('la franja de entidades utiliza los logos disponibles y conserva el fallbac
 
 test('los logos conservan su color y opacidad y solo aumentan al pasar el cursor', async ({ page }) => {
   await page.goto('/');
+  await page.addStyleTag({ content: '.partners-list img { transition: none !important; }' });
   const logos = page.locator('.partners-list img');
   for (const logo of await logos.all()) {
     await expect(logo).toHaveCSS('filter', 'none');

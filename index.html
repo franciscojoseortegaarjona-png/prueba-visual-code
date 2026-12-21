@@ -232,10 +232,11 @@ header.site::before {
 
 /* Entidades participantes */
 .partners { padding-block: clamp(2rem, 4vw, 3rem); background: var(--surface); border-block: 1px solid var(--line); }
-.partners h2 { margin-bottom: 1.75rem; color: var(--muted); font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .14em; line-height: 1.5; text-align: center; text-transform: uppercase; }
-.partners-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem clamp(2rem, 4vw, 3.5rem); list-style: none; }
-.partners-list li { max-width: 10rem; text-align: center; }
-.partners-list img { max-width: 10rem; max-height: 44px; width: auto; height: auto; object-fit: contain; transition: transform .3s ease; }
+.partners h2 { max-width: 52rem; margin: 0 auto 2.5rem; color: var(--ink); font-family: var(--sans); font-size: clamp(1.6rem, 3.5vw, 2.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; text-align: center; text-wrap: balance; }
+.partners h2::after { content: ""; display: block; width: 4.5rem; height: .3rem; margin: 1rem auto 0; border-radius: 999px; background: linear-gradient(90deg, var(--navy), var(--gold)); }
+.partners-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.75rem clamp(2rem, 4vw, 4rem); list-style: none; }
+.partners-list li { max-width: 12.5rem; text-align: center; }
+.partners-list img { max-width: 12.5rem; max-height: 62px; width: auto; height: auto; object-fit: contain; transition: transform .3s ease; }
 .partners-list span { color: var(--muted); font-size: .875rem; line-height: 1.3; }
 @media (hover: hover) and (pointer: fine) {
   .partners-list img:hover { transform: scale(1.05); }
@@ -571,7 +572,9 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
       <li><img src="images/logos/logo-aeh2.png" alt="Logo de AeH2" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>AeH2</span></li>
       <li><img src="images/logos/logo-h2b2.png" alt="Logo de H2B2" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>H2B2</span></li>
       <li><img src="images/logos/logo-moeve.png" alt="Logo de Moeve" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>Moeve</span></li>
-      <li><img src="images/logos/logo-inta-sailh2.png" alt="Logo de INTA / SAILH2" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>INTA / SAILH2</span></li>
+      <li><img src="images/logos/logo-inta-sailh2.png" alt="Logo de SAILH2" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>SAILH2</span></li>
+      <li><img src="images/logos/logo-inta.png" alt="Espacio preparado para el logo de INTA" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>INTA</span></li>
+      <li><img src="images/logos/logo-sevilla-tech-park.png" alt="Espacio preparado para el logo de Sevilla Tech Park" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>Sevilla Tech Park</span></li>
       <li><img src="images/logos/logo-inerco.png" alt="Logo de INERCO" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>INERCO</span></li>
       <li><img src="images/logos/logo-grupo-cox.png" alt="Logo de Grupo COX" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false"><span hidden>Grupo COX</span></li>
     </ul>
