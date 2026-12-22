@@ -451,7 +451,42 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
   .js .reveal { transition: opacity 200ms ease; transition-delay: 0ms; }
   .progress i, .btn, .nav-btn, .btn-nav, .thumbs button, .skip-link { transition-duration: 1ms; }
 }
+/* Botón secundario en el Hero y Modal de Empresas */
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+.btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.32); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(252,189,21,.08); }
+}
 
+dialog.corp-modal[open] { display: grid; grid-template-rows: auto; place-items: center; overflow-y: auto; padding: 1.25rem; }
+dialog.corp-modal::backdrop { background: rgba(4, 16, 38, .85); backdrop-filter: blur(6px); }
+.corp-card {
+  position: relative; width: min(100%, 34rem); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.25rem);
+  box-shadow: var(--shadow); text-align: left;
+}
+.corp-close {
+  position: absolute; top: 1rem; right: 1rem; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer;
+  display: grid; place-items: center; transition: background-color 160ms ease, color 160ms ease;
+}
+.corp-close:hover { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+.corp-card h3 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 1.9rem); color: var(--head); line-height: 1.15; letter-spacing: -.03em; padding-right: 2.5rem; }
+.corp-card .corp-sub { color: var(--muted); font-size: .95rem; margin: .5rem 0 1.5rem; }
+.corp-form { display: grid; gap: 1rem; }
+.corp-field { display: grid; gap: .35rem; }
+.corp-field label { font-size: .85rem; font-weight: 500; color: var(--head); }
+.corp-field input, .corp-field select, .corp-field textarea {
+  width: 100%; padding: .75rem .9rem; border-radius: .75rem; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font: inherit; font-size: .95rem;
+}
+.corp-field textarea { resize: vertical; min-height: 5.5rem; }
+.corp-field input:focus-visible, .corp-field select:focus-visible, .corp-field textarea:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold);
+}
+.corp-status { font-size: .9rem; margin-top: .25rem; min-height: 1.25rem; }
+.corp-status.ok { color: var(--gold); }
+.corp-status.err { color: #ff8a8a; }
 /* Adaptación */
 @media (max-width: 1080px) {
   .menu-btn { display: inline-flex; }
@@ -548,6 +583,7 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
       <p class="lead">Asociación de estudiantes orientada a complementar la formación técnica, fomentar la divulgación científica y conectar el talento universitario con el sector energético.</p>
       <div class="hero-buttons">
         <a href="#inscripcion" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-userplus"/></svg> Únete a GEENIUS</a>
+        <button type="button" class="btn btn-outline" id="open-empresas"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Empresas / Colabora</button>
       </div>
     </div>
     <div class="hero-mark">
@@ -1268,4 +1304,98 @@ footer { background: var(--navy-deep); color: var(--on-navy); padding-top: clamp
 </script>
 
 
-<script data-goatcounter="https://asociaciongeenius.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || !window.goatcounter || !window.goatcounter.count) return; let url; try { url = new URL(a.href, location.href); } catch (err) { return; } let nombre; if (a.textContent.trim() === 'Inscribirse') nombre = 'Inscripcion: ' + ((a.closest('.activity-card') || document).querySelector('h4')?.textContent || url.hostname); else if (url.origin !== location.origin) nombre = 'Enlace externo: ' + url.hostname; else if (url.hash) nombre = 'Navegacion: ' + url.hash; else return; window.goatcounter.count({ path: nombre, title: nombre, event: true }); });</script></body></html>
+<script data-goatcounter="https://asociaciongeenius.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || !window.goatcounter || !window.goatcounter.count) return; let url; try { url = new URL(a.href, location.href); } catch (err) { return; } let nombre; if (a.textContent.trim() === 'Inscribirse') nombre = 'Inscripcion: ' + ((a.closest('.activity-card') || document).querySelector('h4')?.textContent || url.hostname); else if (url.origin !== location.origin) nombre = 'Enlace externo: ' + url.hostname; else if (url.hash) nombre = 'Navegacion: ' + url.hash; else return; window.goatcounter.count({ path: nombre, title: nombre, event: true }); });</script>
+<!-- MODAL BUZÓN DE EMPRESAS -->
+<dialog id="empresas-modal" class="corp-modal" aria-labelledby="corp-title">
+  <div class="corp-card">
+    <button type="button" class="corp-close" id="close-empresas" aria-label="Cerrar ventana">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <span class="eyebrow" style="margin-bottom:.6rem">Colaboraciones</span>
+    <h3 id="corp-title">Colabora con GEENIUS</h3>
+    <p class="corp-sub">Conecta con el talento energético de la ETSI Sevilla. Déjanos tus datos y te responderemos pronto.</p>
+
+    <form id="corp-form" class="corp-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="TU_ACCESS_KEY_AQUI">
+      <input type="hidden" name="subject" value="Nueva propuesta de colaboración empresarial - Web GEENIUS">
+      <input type="hidden" name="from_name" value="Web GEENIUS - Buzón Empresas">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="corp-field">
+        <label for="corp-nombre">Nombre y cargo *</label>
+        <input id="corp-nombre" name="nombre" type="text" required placeholder="Ej. Laura Gómez · Responsable de RR. HH.">
+      </div>
+
+      <div class="corp-field">
+        <label for="corp-empresa">Empresa o entidad *</label>
+        <input id="corp-empresa" name="empresa" type="text" required placeholder="Nombre de la empresa">
+      </div>
+
+      <div class="corp-field">
+        <label for="corp-email">Correo corporativo *</label>
+        <input id="corp-email" name="email" type="email" required placeholder="nombre@empresa.com">
+      </div>
+
+      <div class="corp-field">
+        <label for="corp-tipo">¿Cómo os gustaría colaborar? *</label>
+        <select id="corp-tipo" name="tipo_colaboracion" required>
+          <option value="" disabled selected>Selecciona una opción...</option>
+          <option value="Ponencia o taller técnico">Ponencia o taller técnico</option>
+          <option value="Visita técnica a instalaciones">Visita técnica a instalaciones</option>
+          <option value="Patrocinio o apoyo a proyectos">Patrocinio o apoyo a proyectos</option>
+          <option value="Ofertas de prácticas / Talento">Ofertas de prácticas / Talento</option>
+          <option value="Otra propuesta">Otra propuesta</option>
+        </select>
+      </div>
+
+      <div class="corp-field">
+        <label for="corp-mensaje">Cuéntanos brevemente tu propuesta (opcional)</label>
+        <textarea id="corp-mensaje" name="mensaje" rows="3" placeholder="Fechas orientativas, temática o cualquier detalle útil..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="corp-submit" style="width:100%">Enviar propuesta</button>
+      <p id="corp-status" class="corp-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  (() => {
+    const modal = document.getElementById('empresas-modal');
+    const openBtn = document.getElementById('open-empresas');
+    const closeBtn = document.getElementById('close-empresas');
+    const form = document.getElementById('corp-form');
+    const submitBtn = document.getElementById('corp-submit');
+    const status = document.getElementById('corp-status');
+
+    openBtn.addEventListener('click', () => { status.textContent = ''; modal.showModal(); });
+    closeBtn.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      status.className = 'corp-status';
+      status.textContent = '';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (data.success) {
+          status.className = 'corp-status ok';
+          status.textContent = '¡Gracias! Hemos recibido tu propuesta y te responderemos pronto desde geenius@us.es.';
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Error en el envío');
+        }
+      } catch (err) {
+        status.className = 'corp-status err';
+        status.textContent = 'No se pudo enviar ahora mismo. Escríbenos directamente a geenius@us.es.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar propuesta';
+      }
+    });
+  })();
+</script>
+</body></html>
