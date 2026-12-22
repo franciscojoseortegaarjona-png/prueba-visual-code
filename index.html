@@ -252,14 +252,25 @@ header.site::before {
 
 
 /* Textos largos y fotos */
-.story { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.story { display: grid; gap: clamp(2rem, 4vw, 3rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.story .prose { max-width: none; }
 .prose { display: grid; gap: 1.25rem; max-width: 40rem; }
+.story-carousel { display: grid; gap: 1rem; min-width: 0; }
+.story-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-xl); }
+.story-track::-webkit-scrollbar { display: none; }
+.story-slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+.story-slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow); }
+.story-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.story-controls[hidden] { display: none; }
+.story-count { font-family: var(--mono); font-size: .8125rem; letter-spacing: .1em; color: var(--muted); }
+.story-nav { display: flex; gap: .75rem; }
+.story-btn { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; background: var(--surface); color: var(--head); display: grid; place-items: center; transition: transform 160ms var(--ease-out); }
+.story-btn:active { transform: scale(.94); }
+.story-btn .icon { width: 1.25rem; height: 1.25rem; stroke-width: 2.2; }
 .prose p { color: var(--muted); font-size: 1.0625rem; line-height: 1.7; }
 .prose h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -.03em; color: var(--head); margin-top: .75rem; }
 .photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow); }
-.story .photo { position: sticky; top: 6.5rem; }
 .method { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-.method .photo { margin-top: 2rem; }
 .pillars { list-style: none; display: grid; }
 .pillars li { display: grid; gap: .5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
 .pillars li:last-child { border-bottom: 1px solid var(--line); }
@@ -717,18 +728,71 @@ dialog.corp-modal::backdrop { background: rgba(4, 16, 38, .85); backdrop-filter:
       </div>
     </div>
     <div class="story">
+      <div class="story-carousel reveal" id="quienes-carousel">
+        <div class="story-track" id="quienes-track" aria-label="Fotografías de GEENIUS">
+          <figure class="story-slide"><img src="images/secciones/comunidad-gie-1600.webp" srcset="images/secciones/comunidad-gie-800.webp 800w, images/secciones/comunidad-gie-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Dos socios de GEENIUS de espaldas con la camiseta &laquo;Engineered by GIE, Seville 2026&raquo;" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="story-controls" id="quienes-controls" hidden>
+          <span class="story-count" id="quienes-count" aria-live="polite"></span>
+          <div class="story-nav">
+            <button type="button" class="story-btn" id="quienes-prev" aria-label="Fotografía anterior"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button type="button" class="story-btn" id="quienes-next" aria-label="Fotografía siguiente"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
       <div class="prose reveal">
         <p>GEENIUS nació con un propósito muy claro: pasar a la acción desde el rigor académico. Nuestra historia comenzó el 5 de junio de 2026, impulsados por una convicción que compartíamos todos los fundadores: dar al sector energético el hueco que se merece dentro y fuera de la universidad.</p>
         <p>Por ello, con el firme respaldo de la comunidad académica y el asesoramiento continuo de profesores de la ETSI, decidimos dar un paso adelante. El 6 de julio de 2026 solicitamos nuestro registro oficial en la Junta de Andalucía, consolidándonos como un proyecto serio y estructurado. Surgimos con la vocación de crear un espacio que complemente la excelencia académica de la carrera, sirviendo como un puente profesional para acercar a los estudiantes a la universidad y al tejido del sector energético.</p>
         <h3>Nuestra Comunidad Hoy</h3>
         <p>Nuestra filosofía proactiva (&laquo;La acción es nuestro baluarte&raquo;) nos permitió reunir a 35 socios comprometidos apenas unas semanas después de nacer. La sólida base de nuestro proyecto y las ganas de transformar el futuro energético han hecho que nuestro crecimiento sea imparable. A día de hoy somos cerca de 100 socios, conformando una red de talento universitario que, guiada por la experiencia docente y el rigor técnico, trabaja unida para hacer que las ideas compitan al más alto nivel.</p>
       </div>
-      <figure class="photo reveal" style="--i:1">
-        <img src="images/secciones/comunidad-gie-1600.webp" srcset="images/secciones/comunidad-gie-800.webp 800w, images/secciones/comunidad-gie-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 40vw" width="1600" height="1200" alt="Dos socios de GEENIUS de espaldas con la camiseta &laquo;Engineered by GIE, Seville 2026&raquo;" loading="lazy" decoding="async">
-      </figure>
     </div>
   </div>
 </section>
+
+  <script>
+    // Carrusel de Quiénes somos: las fotos se añaden desde el gestor (/admin, colección Secciones).
+    // Si el JSON no carga, se queda la fotografía inicial del HTML.
+    (function () {
+      const track = document.getElementById('quienes-track');
+      const controls = document.getElementById('quienes-controls');
+      const count = document.getElementById('quienes-count');
+      if (!track) return;
+      let total = track.children.length;
+      const indice = () => Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth + 16))));
+      const pintarCuenta = () => { count.textContent = total > 1 ? `${indice() + 1} / ${total}` : ''; };
+      const ir = paso => {
+        const destino = Math.min(total - 1, Math.max(0, indice() + paso));
+        track.scrollTo({ left: destino * (track.clientWidth + 16), behavior: 'smooth' });
+      };
+      document.getElementById('quienes-prev').addEventListener('click', () => ir(-1));
+      document.getElementById('quienes-next').addEventListener('click', () => ir(1));
+      track.addEventListener('scroll', pintarCuenta, { passive: true });
+      fetch('data/quienes-somos.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+        .then(data => {
+          const fotos = (Array.isArray(data.imagenes) ? data.imagenes : []).filter(f => f && (f.src || f.imagen));
+          if (!fotos.length) return;
+          track.replaceChildren(...fotos.map((foto, i) => {
+            const figura = document.createElement('figure');
+            figura.className = 'story-slide';
+            const img = document.createElement('img');
+            img.src = foto.src || foto.imagen;
+            if (foto.srcset) img.srcset = foto.srcset;
+            img.sizes = foto.sizes || '100vw';
+            img.alt = foto.alt || `Fotografía ${i + 1} de GEENIUS`;
+            img.loading = i === 0 ? 'eager' : 'lazy';
+            img.decoding = 'async';
+            figura.append(img);
+            return figura;
+          }));
+          total = fotos.length;
+          controls.hidden = total < 2;
+          pintarCuenta();
+        })
+        .catch(error => console.error('Error al cargar las fotos de Quiénes somos:', error));
+    })();
+  </script>
 
 <!-- QUÉ HACEMOS -->
 <section id="que-hacemos" class="section">
@@ -744,9 +808,6 @@ dialog.corp-modal::backdrop { background: rgba(4, 16, 38, .85); backdrop-filter:
           <p>En GEENIUS creamos los entornos necesarios para que nuestros miembros puedan desarrollar sus conceptos y llevarlos a la práctica.</p>
           <p>Nuestra metodología se basa en el dinamismo, la rigurosidad y el aprendizaje continuo a través de:</p>
         </div>
-        <figure class="photo">
-          <img src="images/secciones/visita-tecnica-1600.webp" srcset="images/secciones/visita-tecnica-800.webp 800w, images/secciones/visita-tecnica-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 40vw" width="1600" height="1200" alt="Socios de GEENIUS durante una visita técnica, observando un fotobiorreactor de microalgas en un laboratorio" loading="lazy" decoding="async">
-        </figure>
       </div>
       <ul class="pillars">
         <li class="reveal" style="--i:1"><strong>Proyectos tecnológicos propios</strong><span>Desarrollamos iniciativas reales, tangibles y técnicamente viables, como nuestra Microgrid o el Prototipo fotovoltaico, garantizando siempre un enfoque profesional y aplicable a la industria.</span></li>
