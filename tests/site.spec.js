@@ -265,12 +265,21 @@ test('la página 404 ofrece una vuelta clara al inicio', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Volver al inicio', exact: true })).toHaveAttribute('href', '/');
 });
 
-test('Quiénes somos muestra el carrusel a todo el ancho y el texto debajo', async ({ page }) => {
+test('Quiénes somos muestra el carrusel a todo el ancho y el texto debajo', async ({ page, request }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
+  // Las fotos se editan desde el gestor: el test sigue a data/quienes-somos.json
+  // en vez de fijar una foto o un número de diapositivas concretos.
+  const datos = await (await request.get('/data/quienes-somos.json')).json();
+  const total = datos.imagenes.length;
+  expect(total).toBeGreaterThan(0);
   await page.goto('/');
   const track = page.locator('#quienes-track');
-  await expect(track.locator('.story-slide')).toHaveCount(2);
-  await expect(page.locator('#quienes-count')).toHaveText('1 / 2');
+  await expect(track.locator('.story-slide')).toHaveCount(total);
+  await expect(page.locator('#quienes-count')).toHaveText(`1 / ${total}`);
+  for (const imagen of datos.imagenes) {
+    const nombre = imagen.src.split('/').pop();
+    await expect(track.locator(`img[src*="${nombre}"]`)).toHaveCount(1);
+  }
   const cajas = await page.evaluate(() => {
     const carrusel = document.getElementById('quienes-carousel').getBoundingClientRect();
     const texto = document.querySelector('.story .prose').getBoundingClientRect();
@@ -278,9 +287,10 @@ test('Quiénes somos muestra el carrusel a todo el ancho y el texto debajo', asy
   });
   expect(Math.abs(cajas.carruselAncho - cajas.textoAncho)).toBeLessThan(2);
   expect(cajas.textoArriba).toBeGreaterThanOrEqual(cajas.carruselAbajo - 1);
-  await page.locator('#quienes-next').click();
-  await expect(page.locator('#quienes-count')).toHaveText('2 / 2');
-  // La foto de la visita técnica ya no está en Qué Hacemos: vive en el carrusel.
+  if (total > 1) {
+    await page.locator('#quienes-next').click();
+    await expect(page.locator('#quienes-count')).toHaveText(`2 / ${total}`);
+  }
+  // La foto de la visita técnica ya no está en Qué Hacemos.
   await expect(page.locator('#que-hacemos img[src*="visita-tecnica"]')).toHaveCount(0);
-  await expect(track.locator('img[src*="visita-tecnica"]')).toHaveCount(1);
 });
