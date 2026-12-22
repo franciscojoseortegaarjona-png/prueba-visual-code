@@ -264,3 +264,23 @@ test('la página 404 ofrece una vuelta clara al inicio', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'No encontramos esta página.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Volver al inicio', exact: true })).toHaveAttribute('href', '/');
 });
+
+test('Quiénes somos muestra el carrusel a todo el ancho y el texto debajo', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const track = page.locator('#quienes-track');
+  await expect(track.locator('.story-slide')).toHaveCount(2);
+  await expect(page.locator('#quienes-count')).toHaveText('1 / 2');
+  const cajas = await page.evaluate(() => {
+    const carrusel = document.getElementById('quienes-carousel').getBoundingClientRect();
+    const texto = document.querySelector('.story .prose').getBoundingClientRect();
+    return { carruselAncho: carrusel.width, textoAncho: texto.width, carruselAbajo: carrusel.bottom, textoArriba: texto.top };
+  });
+  expect(Math.abs(cajas.carruselAncho - cajas.textoAncho)).toBeLessThan(2);
+  expect(cajas.textoArriba).toBeGreaterThanOrEqual(cajas.carruselAbajo - 1);
+  await page.locator('#quienes-next').click();
+  await expect(page.locator('#quienes-count')).toHaveText('2 / 2');
+  // La foto de la visita técnica ya no está en Qué Hacemos: vive en el carrusel.
+  await expect(page.locator('#que-hacemos img[src*="visita-tecnica"]')).toHaveCount(0);
+  await expect(track.locator('img[src*="visita-tecnica"]')).toHaveCount(1);
+});
