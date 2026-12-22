@@ -271,6 +271,9 @@ header.site::before {
 .prose h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -.03em; color: var(--head); margin-top: .75rem; }
 .photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow); }
 .method { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.method-fun { margin-top: 2rem; display: grid; place-items: center; gap: 1rem; padding: clamp(1.5rem,4vw,2.5rem); border: 1px dashed rgba(252,189,21,.45); border-radius: var(--radius-xl); background: radial-gradient(circle at 50% 35%, rgba(252,189,21,.16), transparent 65%); text-align: center; overflow: hidden; }
+.method-fun img { height: clamp(8rem,18vw,11rem); width: auto; max-width: 70%; object-fit: contain; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+.method-fun figcaption { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .pillars { list-style: none; display: grid; }
 .pillars li { display: grid; gap: .5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
 .pillars li:last-child { border-bottom: 1px solid var(--line); }
@@ -808,6 +811,10 @@ dialog.corp-modal::backdrop { background: rgba(4, 16, 38, .85); backdrop-filter:
           <p>En GEENIUS creamos los entornos necesarios para que nuestros miembros puedan desarrollar sus conceptos y llevarlos a la práctica.</p>
           <p>Nuestra metodología se basa en el dinamismo, la rigurosidad y el aprendizaje continuo a través de:</p>
         </div>
+        <figure class="method-fun reveal">
+          <img src="images/secciones/sigma-mascota.png" alt="Mascota de GEENIUS: el sumatorio sigma con su rayo" width="1600" height="1600" loading="lazy" decoding="async">
+          <figcaption>La acción es nuestro baluarte</figcaption>
+        </figure>
       </div>
       <ul class="pillars">
         <li class="reveal" style="--i:1"><strong>Proyectos tecnológicos propios</strong><span>Desarrollamos iniciativas reales, tangibles y técnicamente viables, como nuestra Microgrid o el Prototipo fotovoltaico, garantizando siempre un enfoque profesional y aplicable a la industria.</span></li>
