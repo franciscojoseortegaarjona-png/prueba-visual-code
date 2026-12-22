@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-CARPETAS = ["images/novedades", "images/calendario"]
+CARPETAS = ["images/novedades", "images/calendario", "images/secciones"]
 ANCHO_MAX = 1600
 PESO_MAX = 300 * 1024
 
