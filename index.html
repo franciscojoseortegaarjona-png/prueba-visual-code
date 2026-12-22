@@ -833,7 +833,15 @@ dialog.corp-modal::backdrop { background: rgba(4, 16, 38, .85); backdrop-filter:
         if (!Array.isArray(data.areas)) throw new Error('El archivo areas.json no contiene una lista de áreas válida');
         contenedor.replaceChildren(...data.areas.map((area, i) => crearArea(area, i)));
         if (ajustarAnclaNoticias && !usuarioInteractuo && location.hash === '#noticias') {
-          document.getElementById('noticias').scrollIntoView({ behavior: 'instant', block: 'start' });
+          const ajustar = () => {
+            if (!usuarioInteractuo && location.hash === '#noticias') {
+              document.getElementById('noticias').scrollIntoView({ behavior: 'instant', block: 'start' });
+            }
+          };
+          ajustar();
+          // Las fotos del carrusel y las áreas pueden mover la sección al cargar:
+          // se reafirma el ancla unas veces mientras nadie haya tocado la página.
+          [150, 500, 1200].forEach(ms => setTimeout(ajustar, ms));
         }
       } catch (error) {
         console.error('Error al cargar las áreas:', error);
