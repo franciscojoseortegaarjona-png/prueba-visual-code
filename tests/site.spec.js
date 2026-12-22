@@ -12,13 +12,13 @@ test('la franja de entidades utiliza los logos disponibles y conserva el fallbac
   expect(await logo.evaluate(img => img.getBoundingClientRect().height)).toBeLessThanOrEqual(62);
   await expect(franja.locator('img[alt="Logo de H2B2"]')).toBeVisible();
   expect(await franja.locator('img').evaluateAll(images => images.map(img => img.getAttribute('src')))).toEqual([
+    'images/logos/logo-us.png',
     'images/logos/logo-etsi.png',
     'images/logos/logo-aeh2.png',
     'images/logos/logo-h2b2.png',
     'images/logos/logo-moeve.png',
     'images/logos/logo-inta-sailh2.png',
     'images/logos/logo-inta.png',
-    'images/logos/logo-sevilla-tech-park.png',
     'images/logos/logo-inerco.png',
     'images/logos/logo-grupo-cox.png'
   ]);
