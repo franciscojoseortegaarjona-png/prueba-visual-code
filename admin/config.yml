@@ -75,3 +75,58 @@ collections:
               - { label: Fecha (texto libre), name: fecha, widget: string, hint: "Ejemplo: 6 noviembre 2026, Enero 2027 o Fecha por determinar" }
               - { label: Imagen, name: imagen, widget: image, hint: "Formato horizontal 16:9 (por ejemplo 1600x900) para que se vea igual que las demás. Se optimiza sola al publicar." }
               - { label: Miniatura (opcional), name: miniatura, widget: image, required: false, hint: "Déjala vacía en actividades nuevas: se usará la propia imagen." }
+
+  - name: secciones
+    label: Secciones
+    description: Fotografías de Quiénes somos y de Nuestras áreas.
+    files:
+      - name: quienes-somos
+        label: Quiénes somos (carrusel)
+        file: data/quienes-somos.json
+        media_folder: /images/secciones
+        public_folder: /images/secciones
+        fields:
+          - label: Fotografías del carrusel
+            name: imagenes
+            widget: list
+            label_singular: fotografía
+            summary: "{{fields.alt}}"
+            hint: "Añade una fotografía por elemento; se deslizan en el carrusel a todo el ancho. Formato horizontal (por ejemplo 1600x900). Se optimizan solas al publicar."
+            fields:
+              - { label: Foto, name: src, widget: image }
+              - { label: Texto alternativo, name: alt, widget: string, required: false }
+              - { label: srcset, name: srcset, widget: hidden, required: false }
+              - { label: sizes, name: sizes, widget: hidden, required: false }
+      - name: areas
+        label: Nuestras áreas
+        file: data/areas.json
+        media_folder: /images/secciones
+        public_folder: /images/secciones
+        fields:
+          - label: Áreas
+            name: areas
+            widget: list
+            label_singular: área
+            summary: "{{fields.id}} · {{fields.titulo}}"
+            fields:
+              - { label: Número, name: id, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - label: Icono
+                name: icono
+                widget: select
+                options:
+                  - { label: Formación (birrete), value: cap }
+                  - { label: Divulgación (megáfono), value: mega }
+                  - { label: Networking (red), value: net }
+              - { label: Descripción, name: descripcion, widget: text }
+              - label: Fotografías
+                name: imagenes
+                widget: list
+                label_singular: fotografía
+                required: false
+                hint: "Añade una fotografía por elemento. Si un área no tiene fotos, se muestra su icono."
+                fields:
+                  - { label: Foto, name: src, widget: image }
+                  - { label: Texto alternativo, name: alt, widget: string, required: false }
+                  - { label: srcset, name: srcset, widget: hidden, required: false }
+                  - { label: sizes, name: sizes, widget: hidden, required: false }
