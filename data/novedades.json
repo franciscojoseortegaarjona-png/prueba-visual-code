@@ -114,6 +114,14 @@
       "tipo": "realizada",
       "titulo": "Jornada del Hidrógeno: Retos y Futuro",
       "fecha": "2026-11-26"
+    },
+    {
+      "tipo": "proxima",
+      "titulo": "Visita a la Central Nuclear de Almaraz",
+      "fecha": "2027-01-28",
+      "descripcion": "El próximo 28 de enero de 2027 viajamos a la Central Nuclear de Almaraz para conocer de primera mano cómo opera una de las principales instalaciones de generación eléctrica de España. Durante la jornada recorreremos el centro de información, veremos de cerca el funcionamiento de sus sistemas de generación y seguridad nuclear y podremos resolver dudas técnicas directamente con el personal de la planta.",
+      "foto": "/images/novedades/whatsapp-image-2026-12-24-at-08.59.23.jpeg",
+      "slug": "visita-almaraz"
     }
   ]
 }
