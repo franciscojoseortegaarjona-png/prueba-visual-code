@@ -1,0 +1,86 @@
+name: Exportar Reel MP4
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Playwright y FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npm install --prefix /tmp/pw playwright
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Generar fotogramas y crear MP4
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          SERVER_PID=$!
+          sleep 2
+
+          node <<'EOF'
+          const { chromium } = require('/tmp/pw/node_modules/playwright');
+          const fs = require('fs');
+          const path = require('path');
+
+          (async () => {
+            const fps = 30;
+            const duration = 32;
+            const totalFrames = fps * duration;
+            const outDir = '/tmp/frames';
+            fs.mkdirSync(outDir, { recursive: true });
+
+            const browser = await chromium.launch();
+            const page = await browser.newPage({
+              viewport: { width: 1080, height: 1920 },
+              deviceScaleFactor: 1
+            });
+
+            await page.goto('http://127.0.0.1:8000/reel-geenius%20(1).html', { waitUntil: 'networkidle' });
+            await page.evaluate(async () => {
+              await document.fonts.ready;
+              await Promise.all([...document.images].map(img =>
+                img.complete ? null : new Promise(res => { img.onload = img.onerror = res; })
+              ));
+              run(false);
+              document.body.classList.add('rec');
+              fit();
+              window.requestAnimationFrame = () => 0;
+            });
+            await page.waitForTimeout(300);
+
+            for (let i = 0; i <= totalFrames; i++) {
+              const sec = Math.min(duration, i / fps);
+              await page.evaluate(t => { render(t); }, sec);
+              await page.screenshot({
+                path: path.join(outDir, `frame_${String(i).padStart(4, '0')}.png`),
+                type: 'png'
+              });
+            }
+
+            await browser.close();
+          })().catch(err => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+          kill $SERVER_PID || true
+          ffmpeg -y -start_number 0 -framerate 30 -i /tmp/frames/frame_%04d.png \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart reel-geenius.mp4
+
+      - name: Subir MP4 descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-geenius-mp4
+          path: reel-geenius.mp4
