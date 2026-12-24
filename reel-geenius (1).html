@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEENIUS · Reel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{--bg:#08101f;--surface:#0f1b33;--surface-2:#14233f;--navy:#0b336a;--navy-deep:#06204a;--gold:#fcbd15;--head:#f2f6ff;--muted:#9fb0cc;--line:rgba(230,236,248,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--head);font-family:Geist,system-ui,sans-serif}
+#view{position:fixed;inset:0 0 72px}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,var(--navy),var(--navy-deep) 40%,var(--bg) 78%)}
+#bar{position:fixed;inset:auto 0 0;height:72px;display:flex;gap:10px;align-items:center;justify-content:center;padding:0 12px}
+button{font:500 14px Geist,sans-serif;color:#fff;background:var(--surface);border:1px solid #27385c;border-radius:8px;padding:9px 12px;cursor:pointer}
+#seek{flex:1;max-width:380px;min-width:40px;accent-color:var(--gold)}
+#count{position:fixed;top:14px;left:18px;font:500 34px 'Geist Mono',monospace;color:var(--gold)}
+.rec #bar{display:none}.rec #view{inset:0;cursor:none}
+.scene{position:absolute;inset:0}
+.scene::before{content:'';position:absolute;left:0;top:430px;width:1080px;height:1080px;background:radial-gradient(closest-side,#fcbd1514,transparent)}
+.a{position:absolute;left:70px;right:70px}
+.c{text-align:center}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.12}
+h2{font-size:82px}
+em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--gold);letter-spacing:0;font-size:1.14em}
+.mono{font-family:'Geist Mono',monospace;font-size:30px;color:var(--muted)}
+.gold{color:var(--gold)}
+.muted{color:var(--muted);line-height:1.45}
+.nw{white-space:nowrap}
+.pill{display:inline-block;border-radius:99px;border:2px solid #fcbd1570;padding:16px 34px}
+.btn{position:absolute;border-radius:99px;background:var(--gold);color:var(--bg);font-weight:700;font-size:42px;text-align:center;line-height:110px;height:110px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:36px}
+.logo{display:block;margin:auto;object-fit:contain;background:transparent;box-shadow:none}
+.fail{display:block;text-align:center;color:var(--muted);font-size:32px;line-height:100px}
+.f{position:absolute;left:55px;width:826px}
+.f label{display:block;font-size:28px;font-weight:500;height:44px}
+.in{height:86px;border:2px solid #2b4170;border-radius:18px;background:var(--bg);padding:22px 26px;font-size:31px;line-height:40px;white-space:nowrap;overflow:hidden}
+.in.area{height:170px;white-space:normal;line-height:44px}
+.in.on{border-color:var(--gold)}
+#menu{position:absolute;left:55px;top:881px;width:826px;padding:8px;background:var(--navy-deep);border:2px solid var(--gold);border-radius:18px;transform-origin:top;z-index:2}
+#menu div{height:80px;line-height:80px;padding:0 24px;font-size:32px;border-radius:12px}
+#menu div.hi{background:var(--gold);color:var(--bg);font-weight:700}
+.more{display:flex;gap:30px;padding:44px 40px;margin-bottom:34px}
+.ico{flex:none;width:110px;height:110px;border-radius:24px;background:var(--bg);display:grid;place-items:center}
+.ico svg{width:62px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.more b{display:block;font-size:44px;line-height:1.25;margin-bottom:12px}
+.more p{font-size:34px}
+.more small{font-size:36px;color:var(--gold);margin-right:14px;font-family:'Geist Mono',monospace}
+#wave{position:absolute;left:0;bottom:40px;width:2160px;height:240px}
+#cur{position:absolute;left:0;top:0;width:80px;z-index:9}
+#rip{position:absolute;left:-70px;top:-70px;width:140px;height:140px;border:6px solid #fff;border-radius:50%;z-index:8}
+</style>
+</head>
+<body>
+<div id="count"></div>
+<div id="view"><main id="stage">
+<svg id="wave" viewBox="0 0 2160 240" fill="none" stroke-width="4"></svg>
+
+<section class="scene" data-s="-1,3.5">
+  <img class="a logo" style="top:290px;width:680px;height:200px;left:200px" src="images/logos/logo-geenius-claro.webp" alt="GEENIUS">
+  <div class="a c" style="top:525px"><span class="pill mono" style="color:var(--head)"><span class="gold">●</span> ETSI · UNIVERSIDAD DE SEVILLA</span></div>
+  <h1 class="a c" style="top:670px;font-size:140px">Renovamos</h1>
+  <div class="a c" style="top:860px"><span class="pill mono nw" style="background:#08101fcc;font-size:48px;color:var(--head);padding:30px 44px"><span style="color:#4ade80">●</span> 🔒 asociaciongeenius.es</span></div>
+  <p class="a c muted" data-in=".5" style="top:1040px;font-size:46px">Web hecha por estudiantes de energía.<br>Pensada para conectar con el sector.</p>
+  <img id="sigma" class="a logo" style="top:1250px;left:340px;width:400px;height:360px;filter:drop-shadow(0 0 40px #fcbd1566)" src="images/logos/logo-simplificado-claro.webp" alt="Σ">
+</section>
+
+<section class="scene" data-s="3.5,7.5">
+  <div class="a mono gold" style="top:300px">01 · NOVEDAD</div>
+  <h2 class="a" style="top:370px">Sin correos eternos.<br>Ahora tienes<br><em>buzón directo.</em></h2>
+  <div class="a card c" data-in="3.8" style="top:740px;height:850px;border-color:rgba(252,189,21,.45);background:#0f1b33d9">
+    <svg width="300" height="240" viewBox="0 0 150 120" fill="none" stroke="#f2f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-top:45px">
+      <path d="M20 85V50a25 25 0 0 1 50 0v35zM45 25h60a25 25 0 0 1 25 25v35H70M65 85v30M80 85v30M33 52h24"/>
+      <g transform="translate(108 62)"><path id="flag" d="M0 0V-48h27v17H0" stroke="#fcbd15"/></g>
+    </svg>
+    <div class="mono gold" style="margin:35px 0">BUZÓN DIRECTO DE EMPRESAS</div>
+    <p style="font-size:54px;font-weight:700;line-height:1.3;padding:0 50px">¿Eres una empresa y quieres colaborar con nosotros?</p>
+    <div id="open" class="btn" style="left:90px;right:90px;top:650px">Abrir buzón →</div>
+  </div>
+</section>
+
+<section class="scene" data-s="7.5,18.5">
+  <div id="form" class="a card" style="top:280px;height:1340px;border-color:#fcbd1573">
+    <h2 class="f" style="top:45px;font-size:62px">Colabora con <em>GEENIUS</em></h2>
+    <div style="position:absolute;right:28px;top:24px;width:60px;height:60px;border-radius:50%;background:var(--surface-2);color:var(--muted);font-size:40px;line-height:56px;text-align:center">×</div>
+    <p class="f muted" style="top:150px;font-size:30px">Conecta con el talento energético de la ETSI Sevilla. Déjanos tus datos y te responderemos pronto.</p>
+    <div class="f" style="top:280px"><label>Nombre y cargo *</label><div class="in"></div></div>
+    <div class="f" style="top:435px"><label>Empresa o entidad *</label><div class="in"></div></div>
+    <div class="f" style="top:590px"><label>Correo corporativo *</label><div class="in"></div></div>
+    <div class="f" style="top:745px"><label>¿Cómo os gustaría colaborar? *</label><div class="in" id="sel"></div></div>
+    <div class="f" style="top:900px"><label>Cuéntanos brevemente tu propuesta (opcional)</label><div class="in area"></div></div>
+    <div id="send" class="btn" style="left:55px;width:826px;top:1180px"></div>
+    <div id="menu"><div>Ponencia o taller técnico</div><div>Visita técnica a instalaciones</div><div>Patrocinio o apoyo a proyectos</div><div>Ofertas de prácticas / Talento</div><div>Otra propuesta</div></div>
+  </div>
+  <div id="ok" class="a card c" style="top:620px;padding:70px 40px;border-color:var(--gold)">
+    <svg id="check" width="190" height="190" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fcbd15"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#08101f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 style="font-size:70px;margin:40px 0 24px">¡Propuesta recibida!</h2>
+    <p class="muted" style="font-size:40px">Te responderemos pronto desde<br><span class="nw">geenius@us.es.</span></p>
+    <div class="pill mono nw" style="margin-top:50px;background:var(--surface-2);font-size:29px;color:var(--head)">✉ Enviado a geenius@us.es · &lt; 1 min</div>
+  </div>
+</section>
+
+<section class="scene" data-s="18.5,23.5">
+  <div class="a mono gold" style="top:320px">02 · CONFIANZA</div>
+  <h2 class="a" style="top:390px">Entidades que ya han <em>participado</em> con nosotros</h2>
+  <div id="ents" class="a card" style="top:760px;height:720px;padding:45px 30px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;gap:45px 30px"></div>
+  <p class="a c muted" data-in="19.4" style="top:1520px;font-size:34px">Cerca de 100 socios · Charlas, visitas y proyectos propios.</p>
+</section>
+
+<section class="scene" data-s="23.5,28">
+  <div class="a mono gold" style="top:300px">03 · QUÉ MÁS HAY</div>
+  <h2 class="a" style="top:370px">Y esto es solo<br><em>una parte.</em></h2>
+  <div class="a" style="top:660px">
+    <div class="more card" data-in="23.7"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><div><b><small>01</small>Proyectos propios</b><p class="muted">Microgrid y Prototipo fotovoltaico.</p></div></div>
+    <div class="more card" data-in="23.95"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg></div><div><b><small>02</small>Actualidad de la Energía</b><p class="muted">Noticias del sector actualizadas automáticamente.</p></div></div>
+    <div class="more card" data-in="24.2" style="border-color:#fcbd1573"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg></div><div><b><small>03</small>Calendario 26/27</b><span class="mono" style="display:inline-block;background:var(--gold);color:var(--bg);border-radius:8px;padding:4px 14px;font-size:26px;margin:6px 0 14px">PRÓXIMA PARADA</span><p class="nw" style="font-weight:700">Central Nuclear de Almaraz</p><p class="muted nw">28 de enero de 2027</p></div></div>
+  </div>
+</section>
+
+<section class="scene c" data-s="28,99">
+  <img class="a logo" style="top:290px;left:160px;width:760px;height:220px" src="images/logos/logo-geenius-claro.webp" alt="GEENIUS">
+  <p class="a" style="top:540px;font-size:64px"><em>«La acción es nuestro baluarte.»</em></p>
+  <p class="a muted" data-in="28.3" style="top:730px;font-size:44px">¿Eres empresa?<br><b style="color:var(--head);font-size:56px">Abre el buzón en portada.</b></p>
+  <div class="a" style="top:920px;left:340px;right:340px;height:2px;background:var(--line)"></div>
+  <p class="a muted" data-in="28.55" style="top:970px;font-size:44px">¿Estudias en la ETSI?<br><b style="color:var(--head);font-size:56px">Únete a GEENIUS.</b></p>
+  <div id="glow" class="a" style="top:1190px;height:150px;border-radius:99px;box-shadow:0 0 70px 14px #fcbd1588"></div>
+  <div class="btn a nw" style="top:1190px;height:150px;line-height:150px;font-size:62px">asociaciongeenius.es</div>
+  <p class="a mono nw" style="top:1420px;color:var(--head);font-size:34px">Enlace en la bio · @geenius.asociacion</p>
+  <p class="a mono" style="top:1500px;font-size:28px">geenius@us.es</p>
+</section>
+
+<div id="rip"></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l16 12h-9l-5 8z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+</main></div>
+<div id="bar">
+  <button id="play">Reproducir / Reiniciar</button><button id="pause">Pausar</button>
+  <input id="seek" type="range" min="0" max="32" step="0.05" value="0" aria-label="Progreso">
+  <button id="rec">Modo grabación</button>
+</div>
+<script>
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+$('ents').innerHTML=[['us','Universidad de Sevilla'],['etsi','ETSI Sevilla'],['aeh2','AeH2'],['h2b2','H2B2'],['moeve','Moeve'],['inta-sailh2','SAILH2'],['inta','INTA'],['inerco','INERCO'],['grupo-cox','Grupo COX']]
+.map(([f,n],i)=>`<div data-in="${18.75+i*.06}" style="width:260px;height:120px"><img class="logo" style="width:250px;height:120px" src="images/logos/logo-${f}.png" alt="${n}"></div>`).join('');
+// Si una imagen falla, queda solo su nombre en gris
+all('img').forEach(img=>{const f=()=>{const s=document.createElement('span');s.className='fail '+(img.classList.contains('a')?'a':'');s.style.top=img.style.top;s.textContent=img.alt;img.replaceWith(s)};img.complete&&!img.naturalWidth?f():img.onerror=f});
+$('wave').innerHTML=['#fcbd15','#f2f6ff','#7cc8ff'].map((c,k)=>{let d='';for(let x=0;x<=2160;x+=10)d+=(x?'L':'M')+x+' '+(120+60*Math.sin(x/540*2*Math.PI+k*2.094)).toFixed(1);return`<path d="${d}" stroke="${c}" opacity=".4"/>`}).join('');
+
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3);
+const back=v=>{v=clamp(v)-1;return 1+2.7*v*v*v+1.7*v*v};
+const show=(el,o,tf)=>{el.style.opacity=o;el.style.visibility=o>0?'visible':'hidden';el.style.transform=tf};
+const scenes=all('[data-s]').map(el=>[el,...el.dataset.s.split(',').map(Number)]),ins=all('[data-in]');
+const inputs=all('.in'),opts=all('#menu div');
+// campo, inicio, fin, texto
+const typing=[[0,8.1,8.9,'Laura Gómez · Resp. de RR. HH.'],[1,9,9.5,'Energía Sur S.L.'],[2,9.6,10.3,'laura@energiasur.com'],[4,13.8,15.6,'Queremos dar una charla sobre redes y almacenamiento con vuestros socios este cuatrimestre.']];
+// tiempo, x, y del cursor
+const path=[[4.6,940,1700],[5.6,590,1450],[7.5,590,1450],[10,900,980],[10.55,800,1112],[10.9,800,1112],[11.5,760,1291],[12.3,760,1291],[12.8,760,1211],[13.7,760,1211],[15.2,820,1480],[15.8,620,1515],[17,620,1515]];
+const clicks=[6.8,10.6,13.5,15.9];
+
+function render(t){
+  for(const [el,a,b] of scenes){const p=ease((t-a)/.35);show(el,p*(1-clamp((t-b)/.35)),`translateY(${(1-p)*30}px)`)}
+  for(const el of ins){const p=ease((t-el.dataset.in)/.35);show(el,p,`translateY(${(1-p)*30}px)`)}
+  $('wave').style.transform=`translateX(${-(t*150%540)}px)`;
+  $('sigma')&&($('sigma').style.transform=`translateY(${Math.sin(t*2.2)*14}px)`);
+  $('flag').style.transform=`rotate(${90*(1-back((t-5.6)/.6))}deg)`;
+  typing.forEach(([i,a,b,s])=>{const el=inputs[i],on=t>=a&&t<b;el.textContent=s.slice(0,Math.round(clamp((t-a)/(b-a))*s.length))+(on?'|':'');el.classList.toggle('on',on)});
+  const sel=$('sel'),chosen=t>=13.5;
+  sel.textContent=(chosen?'Ponencia o taller técnico':'Selecciona una opción...')+'  ▾';
+  sel.style.color=chosen?'':'#66789a';sel.classList.toggle('on',t>=10.6&&t<13.7);
+  const m=ease((t-10.6)/.2)*(1-clamp((t-13.55)/.2));
+  show($('menu'),m,`scaleY(${.7+.3*m})`);
+  const hi=t<11.4?-1:t<12.7?1:0;opts.forEach((o,i)=>o.classList.toggle('hi',i===hi));
+  $('send').textContent=t>=15.9?'Enviando...':'Enviar propuesta';
+  const k=ease((t-16.6)/.35);
+  show($('form'),1-k,`scale(${1-.1*k})`);show($('ok'),k,`scale(${.9+.1*k})`);
+  $('check').style.transform=`scale(${back((t-16.75)/.5)})`;
+  const press=c=>t>=c&&t<c+.2?.95:1;
+  $('open').style.transform=`scale(${(t>=5.6?1.04:1)*press(6.8)})`;
+  $('send').style.transform=`scale(${press(15.9)})`;
+  let i=path.findIndex(p=>p[0]>t);i=i<0?path.length-1:Math.max(1,i);
+  const [a,x,y]=path[i-1],[b,u,v]=path[i];let q=clamp((t-a)/(b-a));q=q*q*(3-2*q);
+  const cx=x+(u-x)*q,cy=y+(v-y)*q;
+  show($('cur'),(t>4.6&&t<7.5)||(t>9.9&&t<13.7)||(t>14.8&&t<16.3)?1:0,`translate(${cx}px,${cy}px) scale(${clicks.some(c=>press(c)<1)?.8:1})`);
+  const c=clicks.find(c=>t>=c&&t<c+.4),r=(t-c)/.4;
+  const at={6.8:[590,1450],10.6:[800,1112],13.5:[760,1211],15.9:[620,1515]}[c];
+  show($('rip'),at?1-r:0,at?`translate(${at[0]}px,${at[1]}px) scale(${.2+r})`:'');
+  $('glow').style.opacity=.55+.45*Math.sin(t*3.5);
+  $('seek').value=t;
+}
+
+let t=0,on=true,last,rec=0;
+function loop(now){
+  const dt=Math.min(now-(last??now),100)/1000;last=now;
+  if(rec){
+    rec+=dt;const e=rec-3; // 3 s de cuenta atrás
+    $('count').textContent=e<0?Math.ceil(-e):'';
+    t=Math.max(0,Math.min(32,e));
+    if(e>=33)exit();
+  }else if(on)t=Math.min(32,t+dt);
+  render(t);requestAnimationFrame(loop);
+}
+function run(v){on=v;$('pause').textContent=v?'Pausar':'Seguir'}
+function fit(){const r=$('view').getBoundingClientRect();$('stage').style.transform=`translate(-50%,-50%) scale(${Math.min(r.width/1080,r.height/1920)})`}
+function exit(){if(!rec)return;rec=0;run(false);$('count').textContent='';document.body.classList.remove('rec');if(document.fullscreenElement)document.exitFullscreen();fit()}
+$('play').onclick=()=>{t=0;run(true)};
+$('pause').onclick=()=>run(!on);
+$('seek').oninput=e=>{run(false);t=+e.target.value};
+$('rec').onclick=()=>{rec=.001;t=0;document.body.classList.add('rec');document.documentElement.requestFullscreen?.().catch(()=>{});fit()};
+addEventListener('keydown',e=>{if(e.key==='Escape')exit()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)exit()});
+addEventListener('resize',fit);fit();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
