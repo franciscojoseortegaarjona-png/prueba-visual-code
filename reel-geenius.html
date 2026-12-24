@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEENIUS · Reel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:Geist,system-ui,sans-serif}
+#view{position:fixed;inset:0 0 72px}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:#08101f}
+#bar{position:fixed;inset:auto 0 0;height:72px;display:flex;gap:10px;align-items:center;justify-content:center;padding:0 12px}
+.rec #bar{display:none}.rec #view{inset:0;cursor:none}
+button{font:500 14px Geist,sans-serif;color:#fff;background:#0f1b33;border:1px solid #27385c;border-radius:8px;padding:9px 12px;cursor:pointer}
+#seek{flex:1;max-width:380px;min-width:40px;accent-color:#fcbd15}
+.abs,[data-t].abs{position:absolute;left:80px;right:80px}
+[data-t]{opacity:0}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 2px,transparent 2px),linear-gradient(90deg,#ffffff0b 2px,transparent 2px);background-size:90px 90px}
+#wave{position:absolute;left:0;bottom:60px;width:2160px;height:300px}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.06}
+h1{font-size:92px}h2{font-size:74px}
+em{font-family:'Instrument Serif',serif;font-weight:400;color:#fcbd15;letter-spacing:0;font-size:1.18em}
+.mono{font-family:'Geist Mono',monospace;font-size:28px;color:#9fb0cc}
+.muted{color:#9fb0cc;line-height:1.45}
+.yellow{background:#fcbd15;color:#08101f;border-radius:99px;font-weight:700;text-align:center}
+.card{background:#0f1b33;border:2px solid #223357;border-radius:32px}
+.logo{display:block;width:520px;height:150px;object-fit:contain;margin:auto}
+.fb{display:flex!important;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:44px}
+#modal{position:absolute;left:60px;top:170px;width:960px;height:1380px;border-color:#fcbd15}
+#modal>div,#modal>#form{position:absolute}
+#form{inset:0}
+.f{position:absolute;left:60px;width:840px}
+.f label{display:block;font-size:28px;font-weight:500;height:44px}
+.in{height:84px;border:2px solid #2b4170;border-radius:18px;background:#08101f;padding:22px 26px;font-size:30px;line-height:1.35}
+.in.area{height:200px}
+.ph{color:#66789a}
+.on{border-color:#fcbd15}
+#menu{position:absolute;left:60px;top:920px;width:840px;padding:8px;background:#06204a;border:2px solid #fcbd15;border-radius:18px;z-index:2;transform-origin:top}
+#menu div{height:80px;padding:0 24px;display:flex;align-items:center;font-size:32px;border-radius:12px}
+#menu div.hi{background:#fcbd15;color:#08101f;font-weight:700}
+#send{position:absolute;left:60px;top:1230px;width:840px;padding:32px;font-size:36px}
+.ent{position:absolute;width:290px;height:230px;padding:36px 30px}
+.ent img{width:100%;height:100%;object-fit:contain}
+.ent .fb{height:100%;font-size:34px}
+.ent.light{background:#eef2f8;color:#08101f}
+.more{position:absolute;left:80px;width:920px;height:270px;padding:46px 56px;border-left:12px solid #fcbd15}
+.more b{display:block;font-size:48px;margin-bottom:16px}
+.more p{font-size:34px}
+#cur{position:absolute;left:0;top:0;width:80px;z-index:9;opacity:0}
+</style>
+<script>
+function fallback(img){const s=document.createElement('span');s.className='fb';s.style.cssText=img.style.cssText;s.textContent=img.alt;img.replaceWith(s)}
+</script>
+</head>
+<body>
+<div id="view"><main id="stage">
+<div class="grid"></div>
+<svg id="wave" viewBox="0 0 2160 300" fill="none" stroke-width="7"></svg>
+
+<section data-t="0,4">
+  <div class="abs" style="top:170px"><img class="logo" src="images/logos/logo-geenius-claro.webp" alt="GEENIUS" onerror="fallback(this)"></div>
+  <div class="abs mono" style="top:350px;text-align:center;color:#fff">ETSI · UNIVERSIDAD DE SEVILLA</div>
+  <h1 class="abs" data-t=".3" style="top:520px">Estrenamos <em>novedades</em> en<br><span style="font-size:70px">asociaciongeenius.es</span></h1>
+  <p class="abs muted" data-t=".9" style="top:940px;font-size:44px">Una web renovada para acercar la ingeniería a la industria energética.</p>
+  <div class="abs" data-t="1.3" style="top:1180px"><img class="logo" style="height:260px;opacity:.5" src="images/logos/logo-simplificado-claro.webp" alt="Σ" onerror="fallback(this)"></div>
+</section>
+
+<section data-t="4,8.5">
+  <h2 class="abs" style="top:200px">Si eres una empresa, esto te <em>interesa</em>.</h2>
+  <div class="abs card" data-t="4.5" style="top:560px;height:850px;border-color:#fcbd15;background:#0f1b33e6;text-align:center">
+    <svg width="300" height="260" viewBox="0 0 190 170" style="margin-top:40px">
+      <path d="M85 112h20v55H85z" fill="#0b336a"/>
+      <path d="M20 115V70a40 40 0 0 1 80 0v45z" fill="#0b336a" stroke="#fff" stroke-width="4"/>
+      <path d="M60 30h68a40 40 0 0 1 40 40v45h-68V70a40 40 0 0 0-40-40z" fill="#06204a" stroke="#fff" stroke-width="4"/>
+      <g transform="translate(142 88)"><path id="flag" d="M0 0V-66h36v24H6V0z" fill="#fcbd15"/></g>
+    </svg>
+    <div class="mono" style="margin:30px 0">BUZÓN DIRECTO DE EMPRESAS</div>
+    <p style="font-size:50px;font-weight:700;line-height:1.25;padding:0 60px">¿Eres una empresa y quieres colaborar con nosotros?</p>
+    <div id="open" class="yellow" style="position:absolute;left:100px;right:100px;top:660px;padding:34px;font-size:40px">Abrir buzón →</div>
+  </div>
+</section>
+
+<section data-t="8.5,20.5">
+  <div id="modal" class="card">
+    <div id="form">
+      <h2 class="f" style="top:50px;font-size:64px">Colabora con <em>GEENIUS</em></h2>
+      <p class="f muted" style="top:155px;font-size:30px">Conecta con el talento energético de la ETSI Sevilla. Déjanos tus datos y te responderemos pronto.</p>
+      <div class="f" style="top:320px"><label>Nombre y cargo *</label><div class="in"></div></div>
+      <div class="f" style="top:475px"><label>Empresa o entidad *</label><div class="in"></div></div>
+      <div class="f" style="top:630px"><label>Correo corporativo *</label><div class="in"></div></div>
+      <div class="f" style="top:785px"><label>¿Cómo os gustaría colaborar? *</label><div class="in" id="sel"></div></div>
+      <div class="f" style="top:940px"><label>Cuéntanos brevemente tu propuesta (opcional)</label><div class="in area"></div></div>
+      <div id="send" class="yellow">Enviar propuesta</div>
+      <div id="menu"><div>Ponencia o taller técnico</div><div>Visita técnica a instalaciones</div><div>Patrocinio o apoyo a proyectos</div><div>Ofertas de prácticas / Talento</div><div>Otra propuesta</div></div>
+    </div>
+    <div data-t="18.2" style="left:80px;right:80px;top:420px;text-align:center">
+      <div class="yellow" style="width:170px;height:170px;margin:0 auto 70px;font-size:100px;line-height:170px">✓</div>
+      <p style="font-size:56px;font-weight:700;line-height:1.35;color:#fcbd15">¡Gracias! Hemos recibido tu propuesta y te responderemos pronto desde geenius@us.es.</p>
+    </div>
+  </div>
+  <p class="abs" data-t="18.4" style="top:1600px;text-align:center;font-size:38px;line-height:1.4">Directo a nuestro correo corporativo.<br>En menos de 1 minuto.</p>
+</section>
+
+<section data-t="20.5,27">
+  <h2 class="abs" style="top:220px">Entidades que ya han <em>participado</em> en nuestras actividades</h2>
+  <div id="ents"></div>
+  <p class="abs muted" data-t="23" style="top:1460px;text-align:center;font-size:36px">Cerca de 100 socios · Ponencias, visitas técnicas y proyectos propios.</p>
+</section>
+
+<section data-t="27,31">
+  <h2 class="abs" style="top:250px">Qué más hay en la <em>web</em></h2>
+  <div class="more card" data-t="27.2" style="top:540px"><b>Proyectos propios</b><p class="muted">Microgrid y Prototipo fotovoltaico</p></div>
+  <div class="more card" data-t="27.8" style="top:850px"><b>Actualidad de la Energía</b><p class="muted">Noticias del sector actualizadas automáticamente</p></div>
+  <div class="more card" data-t="28.4" style="top:1160px"><b>Calendario 26/27</b><p class="muted">Próxima visita: Central Nuclear de Almaraz (28 ene 2027)</p></div>
+</section>
+
+<section data-t="31" style="text-align:center">
+  <div class="abs" style="top:260px"><img class="logo" style="width:760px;height:240px" src="images/logos/logo-geenius-claro.webp" alt="GEENIUS" onerror="fallback(this)"></div>
+  <h2 class="abs" data-t="31.4" style="top:620px">¿Eres empresa?<br><em>Abre el buzón en portada.</em></h2>
+  <h2 class="abs" data-t="31.9" style="top:890px;font-size:66px">¿Estudias en la ETSI?<br><em>Únete a GEENIUS.</em></h2>
+  <div class="abs yellow" data-t="32.4" style="top:1190px;padding:40px 10px;font-size:58px">asociaciongeenius.es</div>
+  <p class="abs mono" data-t="32.8" style="top:1380px;color:#fff;font-size:34px">Enlace en la bio · @geenius.asociacion</p>
+</section>
+
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l16 12h-9l-5 8z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+</main></div>
+<div id="bar">
+  <button id="play">Reproducir / Reiniciar</button><button id="pause">Pausar</button>
+  <input id="seek" type="range" min="0" max="35" step="0.05" value="0" aria-label="Progreso">
+  <button id="rec">Modo grabación</button>
+</div>
+<script>
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+// [archivo, nombre, fondo claro: cambia 0/1 según el contraste de cada logo]
+$('ents').innerHTML=[['us','Universidad de Sevilla'],['etsi','ETSI Sevilla'],['aeh2','AeH2'],['h2b2','H2B2',1],['moeve','Moeve',1],['inta-sailh2','SAILH2'],['inta','INTA'],['inerco','INERCO'],['grupo-cox','Grupo COX',1]]
+.map(([f,n,l],i)=>`<div class="ent card${l?' light':''}" data-t="${21+i*.18}" style="left:${80+i%3*315}px;top:${640+Math.floor(i/3)*255}px"><img src="images/logos/logo-${f}.png" alt="${n}" onerror="fallback(this)"></div>`).join('');
+$('wave').innerHTML=['#fcbd15','#fff','#7cc8ff'].map((c,k)=>{let d='';for(let x=0;x<=2160;x+=10)d+=(x?'L':'M')+x+' '+(150+75*Math.sin(x/540*2*Math.PI+k*2.094)).toFixed(1);return`<path d="${d}" stroke="${c}"/>`}).join('');
+
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3);
+const items=all('[data-t]').map(el=>[el,...el.dataset.t.split(',').map(Number)]);
+const inputs=all('.in'),opts=all('#menu div');
+// campo, inicio, fin, texto
+const typing=[[0,9.1,10.1,'Laura Gómez · Resp. de RR. HH.'],[1,10.2,10.8,'Energía Sur S.L.'],[2,10.9,11.7,'laura@energiasur.com'],[4,15.6,17,'Nos gustaría proponer una charla técnica sobre redes y almacenamiento para el próximo cuatrimestre.']];
+// tiempo, x, y del cursor
+const path=[[5.8,950,1700],[7,540,1275],[11.6,800,900],[12.1,820,1041],[12.6,820,1041],[13.4,760,1138],[14.1,760,1138],[14.6,760,1218],[15.6,760,1218],[17.2,540,1452],[18,540,1452]];
+const clicks=[7.6,12.15,15.3,17.4];
+
+function render(t){
+  for(const [el,a,b=99] of items){const p=ease((t-a)/.5),o=p*(1-clamp((t-b+.35)/.35));el.style.opacity=o;el.style.visibility=o?'visible':'hidden';el.style.transform=`translateY(${(1-p)*50}px)`}
+  $('wave').style.transform=`translateX(${-(t*270%1080)}px)`;
+  $('wave').style.opacity=t<4||t>=31?.9:.2;
+  $('flag').style.transform=`rotate(${90*(1-ease((t-5)/.7))}deg)`;
+  typing.forEach(([i,a,b,s])=>{const n=Math.round(clamp((t-a)/(b-a))*s.length),el=inputs[i];el.textContent=s.slice(0,n)+(t>=a&&t<b?'|':'');el.classList.toggle('on',t>=a&&t<b)});
+  const sel=$('sel'),chosen=t>=15.3;
+  sel.textContent=(chosen?'Visita técnica a instalaciones':'Selecciona una opción')+'  ▾';
+  sel.classList.toggle('ph',!chosen);sel.classList.toggle('on',t>=12.15&&t<15.5);
+  const m=ease((t-12.2)/.25)*(1-clamp((t-15.45)/.2));
+  $('menu').style.opacity=m;$('menu').style.transform=`scaleY(${.6+.4*m})`;
+  const hi=t<13.3?-1:t<14.5?0:1;opts.forEach((o,i)=>o.classList.toggle('hi',i===hi));
+  $('send').textContent=t>=17.4?'Enviando...':'Enviar propuesta';
+  $('form').style.opacity=1-clamp((t-18.05)/.2);
+  const press=c=>t>=c&&t<c+.2?.95:1;
+  $('open').style.transform=`scale(${(t>=6.9?1.04:1)*press(7.6)})`;
+  $('send').style.transform=`scale(${press(17.4)})`;
+  let i=path.findIndex(p=>p[0]>t);i=i<0?path.length-1:Math.max(1,i);
+  const [a,x,y]=path[i-1],[b,u,v]=path[i];let k=clamp((t-a)/(b-a));k=k*k*(3-2*k);
+  $('cur').style.transform=`translate(${x+(u-x)*k}px,${y+(v-y)*k}px) scale(${clicks.some(c=>press(c)<1)?.8:1})`;
+  $('cur').style.opacity=(t>5.8&&t<8.1)||(t>11.6&&t<15.7)||(t>16.9&&t<18)?1:0;
+  $('seek').value=t;
+}
+
+let t=0,on=true,last,hold=0,timer;
+function loop(now){const dt=Math.min(now-(last??now),100)/1000;last=now;if(on){if(hold>0)hold-=dt;else t=Math.min(35,t+dt)}render(t);requestAnimationFrame(loop)}
+function run(v){on=v;$('pause').textContent=v?'Pausar':'Seguir'}
+function fit(){const r=$('view').getBoundingClientRect();$('stage').style.transform=`translate(-50%,-50%) scale(${Math.min(r.width/1080,r.height/1920)})`}
+function exit(){if(!document.body.classList.contains('rec'))return;clearTimeout(timer);document.body.classList.remove('rec');if(document.fullscreenElement)document.exitFullscreen();fit()}
+$('play').onclick=()=>{t=0;hold=0;run(true)};
+$('pause').onclick=()=>run(!on);
+$('seek').oninput=e=>{run(false);t=+e.target.value};
+$('rec').onclick=()=>{document.body.classList.add('rec');document.documentElement.requestFullscreen?.().catch(()=>{});t=0;hold=1;run(true);fit();timer=setTimeout(exit,36000)};
+addEventListener('keydown',e=>{if(e.key==='Escape')exit()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)exit()});
+addEventListener('resize',fit);fit();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
